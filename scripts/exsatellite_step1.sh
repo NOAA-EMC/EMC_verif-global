@@ -89,6 +89,9 @@ if [ $MPMD = YES ]; then
         if [ $machine = WCOSS2 ]; then
             export LD_LIBRARY_PATH=/apps/dev/pmi-fix:$LD_LIBRARY_PATH
             launcher="mpiexec -np ${nproc} -ppn ${ncpus_per_node} --cpu-bind verbose,depth cfp"
+        elif [ $machine = GAEAC6 ]; then
+            NTASKS=$(grep -cve '^\s*$\|^\s*#' $poe_script)
+            launcher="srun -n $NTASKS --export=ALL --multi-prog --kill-on-bad-exit=0"
         else
             launcher="srun --export=ALL --multi-prog --kill-on-bad-exit=0"
         fi

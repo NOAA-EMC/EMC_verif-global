@@ -189,14 +189,6 @@ def create_job_scripts_step1(start_date_dt, end_date_dt, case, case_abbrev,
                         case_type+'_'+job_env_dict['make_met_data_by']+'.conf'
                     )
                 ]
-                if case == 'grid2grid' and case_type == 'anom':
-                    metplus_conf_list.append(
-                        os.path.join(
-                            make_met_data_conf_dir,
-                            case_type+'_height_'
-                            +job_env_dict['make_met_data_by']+'.conf'
-                        )
-                    )
                 metplus_conf_list.append(
                     os.path.join(
                         gather_conf_dir, job_env_dict['gather_by']+'.conf'

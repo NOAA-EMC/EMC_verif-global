@@ -704,11 +704,11 @@ if MPMD == 'YES':
     poe_file = open(poe_filename, 'a')
     iproc+=1
     while iproc <= ncpus_per_node:
-        if machine in ['HERA', 'ORION', 'HERCULES', 'GAEAC6', 'URSA']:
+        if machine in ['HERA', 'ORION', 'HERCULES', 'URSA']:
             poe_file.write(
                 str(iproc-1)+' /bin/echo '+str(iproc)+'\n'
             )
-        else:
+        elif machine == 'WCOSS2':
             poe_file.write(
                 '/bin/echo '+str(iproc)+'\n'
             )

@@ -2,7 +2,7 @@ help([[
 Load environment to run EMC_verif-global on Gaea-C6 using Intel
 ]])
 
-prepend_path("MODULEPATH", "/ncrc/proj/epic/spack-stack/c6/spack-stack-2.0.0/envs/ue-oneapi-2025.2.1/modules/Core")
+prepend_path("MODULEPATH", "/ncrc/proj/epic/spack-stack/c6/spack-stack-2.1.1/envs/ue-oneapi-2025.2.1/modules/Core")
 
 stack_oneapi_ver=os.getenv("stack_oneapi_ver") or "2025.2.1"
 load(pathJoin("stack-intel-oneapi-compilers", stack_oneapi_ver))
@@ -37,19 +37,19 @@ load(pathJoin("udunits", udunits_ver))
 grib_util_ver=os.getenv("grib_util_ver") or "1.4.0"
 load(pathJoin("grib-util", grib_util_ver))
 
-wgrib2_ver=os.getenv("wgrib2_ver") or "3.6.0"
+wgrib2_ver=os.getenv("wgrib2_ver") or "3.8.0"
 load(pathJoin("wgrib2", wgrib2_ver))
 
 nco_ver=os.getenv("nco_ver") or "5.3.3"
 load(pathJoin("nco", nco_ver))
 
-met_ver=os.getenv("met_ver") or "12.0.1"
+met_ver=os.getenv("met_ver") or "12.1.1"
 load(pathJoin("met", met_ver))
 
-metplus_ver=os.getenv("metplus_ver") or "6.0.0"
+metplus_ver=os.getenv("metplus_ver") or "6.1.0"
 load(pathJoin("metplus", metplus_ver))
 
-bufr_ver=os.getenv("bufr_ver") or "12.1.0"
+bufr_ver=os.getenv("bufr_ver") or "12.3.0"
 load(pathJoin("bufr", bufr_ver))
 
 cdo_ver=os.getenv("cdo_ver") or "2.5.2"

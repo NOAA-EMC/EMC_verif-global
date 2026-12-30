@@ -189,14 +189,6 @@ def create_job_scripts_step1(start_date_dt, end_date_dt, case, case_abbrev,
                         case_type+'_'+job_env_dict['make_met_data_by']+'.conf'
                     )
                 ]
-                if case == 'grid2grid' and case_type == 'anom':
-                    metplus_conf_list.append(
-                        os.path.join(
-                            make_met_data_conf_dir,
-                            case_type+'_height_'
-                            +job_env_dict['make_met_data_by']+'.conf'
-                        )
-                    )
                 metplus_conf_list.append(
                     os.path.join(
                         gather_conf_dir, job_env_dict['gather_by']+'.conf'
@@ -746,11 +738,11 @@ if MPMD == 'YES':
     poe_file = open(poe_filename, 'a')
     iproc+=1
     while iproc <= ncpus_per_node:
-        if machine in ['HERA', 'URSA', 'ORION', 'HERCULES', 'GAEAC6']:
+        if machine in ['HERA', 'URSA', 'ORION', 'HERCULES']:
             poe_file.write(
                 str(iproc-1)+' /bin/echo '+str(iproc)+'\n'
             )
-        else:
+        elif machine == 'WCOSS2':
             poe_file.write(
                 '/bin/echo '+str(iproc)+'\n'
             )
